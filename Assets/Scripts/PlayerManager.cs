@@ -1,0 +1,164 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+public class PlayerManager : MonoBehaviour
+{
+    private PlayerInputSystem playerInputSys; //input system reference
+
+    public Rigidbody2D rb;
+    public float moveSpeed = 1f;
+    public float walkspeed = 1f;
+    public float sprintSpeed = 1f;
+
+
+    public bool isSprinting = false;
+    public bool isInteracting = false;
+    bool InvOpen = false;
+    public bool nearCrafter = false;
+    public GameObject craftInteract; //interaction text
+
+    public GameObject CraftingUI; //all the UI's
+    public GameObject NormalUI;
+    public GameObject InventoryUI;
+    public GameObject Canvas; //for scene loader
+
+    public Image healthBar;
+    public const int maxHealth = 100;
+    public static float playerHealth;
+
+
+    void Awake()
+    {
+        playerInputSys = new PlayerInputSystem(); //initialising the input system
+
+    }
+    void OnEnable()
+    {
+        playerInputSys.Enable(); //needed for the input system
+    }
+    void OnDisable()
+    {
+        playerInputSys.Disable(); //needed for the input system
+    }
+    void Start()
+    {
+        if (rb == null)
+        {
+            rb = GetComponent<Rigidbody2D>(); //gets the rigidbody of the player if there isnt one already assigned
+        }
+
+        NormalUI.SetActive(true); //sets only the normal UI to active, even hiding the interaction prompt
+        InventoryUI.SetActive(false);
+        CraftingUI.SetActive(false);
+        craftInteract.SetActive(false);
+
+        moveSpeed = walkspeed; //self explanitory
+        playerHealth = maxHealth;
+    }
+
+    // Update is called once per frame
+    void FixedUpdate()
+    {
+        healthBar.fillAmount = (playerHealth / maxHealth); //displays a healthbar
+
+        if(playerHealth <=0)
+        {
+            Canvas.GetComponent<SceneLoader>().LoadEnd(); //if the player "dies", send them to the end level
+        }
+
+        Vector2 playerInput = playerInputSys.Player.Move.ReadValue<Vector2>(); //reads the player's input from the input system and turns it into a vector2
+
+        rb.linearVelocity = playerInput * moveSpeed; //sets the player's movement speed by using the Vector 2 variable
+        if(playerInput == Vector2.zero) //sets sprinting to false if the player stands still
+        {
+            isSprinting = false;
+        }
+
+        /*if(playerInputSys.Player.Interact.WasPressedThisFrame())
+        {
+            isInteracting=true;
+        }
+        else
+        {
+            isInteracting = false;
+        }*/
+    }
+
+    public void OnSprint() //This checks the toggle for the sprinting action and switches the movement speed to either sprinting or walking speed.
+    {
+        isSprinting = !isSprinting;
+        if (isSprinting)
+        {
+            moveSpeed = sprintSpeed;
+        }
+        else
+        {
+            moveSpeed = walkspeed;
+        }
+        print(isSprinting);
+    }
+
+    public void OnOpenInventory() //Shows the Inventory UI. Activates a toggle in doing so.
+    {
+        print("Opening inventory");
+        InvOpen = !InvOpen;
+        InventoryUI.SetActive(InvOpen);
+    }
+
+    public void OnInteract() 
+    {
+        isInteracting = !isInteracting; //If the player has interacted, it switches off. If not, it activates
+        print("isInteracting");
+        if (nearCrafter && isInteracting) //self explanatory. It activates the necessary UI's, like the crafting and inventory and deactivates normal ones
+        {
+            NormalUI.SetActive(false);
+            CraftingUI.SetActive(true);
+            InventoryUI.SetActive(true);
+            InvOpen = true;
+        }
+        else
+        {
+            ExitCrafter(); //if the player is not near the crafter, it will run this, or if the player is no longer interacting with the crafter
+        }
+    }
+    void ExitCrafter() //when the player leaves the crafter, it deactivates and reactivates all necessary UI's
+    {
+        NormalUI.SetActive(true);
+        CraftingUI.SetActive(false);
+        InventoryUI.SetActive(false);
+        InvOpen = false;
+        isInteracting = false;
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision) //when the player enters an area around the crafter, it activated the interaction prompt, and sets the bool to true
+    {
+        if (collision.gameObject.CompareTag("Crafter"))
+        {
+            nearCrafter = true;
+            craftInteract.SetActive(true);
+        }
+        
+    }
+    private void OnTriggerExit2D(Collider2D collision) //when the player leaves the crafter, it deactivates and reactivates all necessary UI's
+    {
+        if (collision.gameObject.CompareTag("Crafter"))
+        {
+            nearCrafter = false;
+            craftInteract.SetActive(false);
+            ExitCrafter();
+        }
+    }
+    private void OnCollisionEnter2D(Collision2D collision) //if the player collides with an item, it triggers the pickupitem method in the item script
+    {
+        if (collision.gameObject.CompareTag("Item"))
+        {
+            collision.gameObject.GetComponent<Item>().PickupItem();
+        }
+    }
+
+    public static void TakeDamage(int amount) //method for player to take damage. currently only from crafting
+    {
+        playerHealth -= amount;
+    }
+}
