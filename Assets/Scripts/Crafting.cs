@@ -12,9 +12,9 @@ public class Crafting : MonoBehaviour
     public List<string> templateRecipe = new List<string> { };
 
     [Header("Example Recipes")] //Recipes. These will change and there will be more
-    public List<string> bowRecipe = new List<string> { "stick", "stick", "string" };
-    public List<string> swordRecipe = new List<string> { "rock", "rock", "stick" };
-    public List<string> arrowRecipe = new List<string> { "rock", "stick", "feather"};
+    public List<string> stickRecipe = new List<string> { "wood"};
+    public List<string> swordRecipe = new List<string> { "stick", "rock", "string" };
+    public List<string> sword2Recipe = new List<string> { "bone", "gold", "gold", "string"};
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -28,20 +28,20 @@ public class Crafting : MonoBehaviour
         
     }
 
-    public void craftBow()
+    public void craftStick()
     {
         if (!IsCrafting) //prevents spam clicking. only if player is not already busy crafting will it work
         {
             IsCrafting = true; //locks crafting for any new reruns of this methods
-            if (bowRecipe.All(item => Inventory.PlayerInventory.Contains(item))) //if the player's inventory has everything inside this list, do this:
+            if (stickRecipe.All(item => Inventory.PlayerInventory.Contains(item))) //if the player's inventory has everything inside this list, do this:
             {
                 Debug.Log("Inventory has all required items.");
-                Player.GetComponent<Inventory>().AddItem("bow"); //add this item to the player's inventory
-                foreach (var item in bowRecipe) //remove all the ingredients from the inventory
+                Player.GetComponent<Inventory>().AddItem("stick"); //add this item to the player's inventory
+                foreach (var item in stickRecipe) //remove all the ingredients from the inventory
                 {
                     Player.GetComponent<Inventory>().RemoveItem(item);
                 }
-                PlayerManager.TakeDamage(10); //damage the player
+                Player.GetComponent<PlayerManager>().TakeDamage(10);
             }
             else
             {
@@ -65,7 +65,7 @@ public class Crafting : MonoBehaviour
                 {
                     Player.GetComponent<Inventory>().RemoveItem(item);
                 }
-                PlayerManager.TakeDamage(10);
+                Player.GetComponent <PlayerManager>().TakeDamage(10);
             }
             else
             {
@@ -76,20 +76,20 @@ public class Crafting : MonoBehaviour
 
     }
 
-    public void craftArrow()
+    public void craftSword2()
     {
         if (!IsCrafting)
         {
             IsCrafting = true;
-            if (arrowRecipe.All(item => Inventory.PlayerInventory.Contains(item)))
+            if (sword2Recipe.All(item => Inventory.PlayerInventory.Contains(item)))
             {
                 Debug.Log("Inventory has all required items.");
-                Player.GetComponent<Inventory>().AddItem("arrow");
-                foreach (var item in arrowRecipe)
+                Player.GetComponent<Inventory>().AddItem("sword2");
+                foreach (var item in sword2Recipe)
                 {
                     Player.GetComponent<Inventory>().RemoveItem(item);
                 }
-                PlayerManager.TakeDamage(10);
+                Player.GetComponent<PlayerManager>().TakeDamage(10);
             }
             else
             {

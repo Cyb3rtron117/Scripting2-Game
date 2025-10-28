@@ -27,6 +27,8 @@ public class PlayerManager : MonoBehaviour
     public const int maxHealth = 100;
     public static float playerHealth;
 
+    public Animator anim;
+
 
     void Awake()
     {
@@ -70,9 +72,22 @@ public class PlayerManager : MonoBehaviour
         Vector2 playerInput = playerInputSys.Player.Move.ReadValue<Vector2>(); //reads the player's input from the input system and turns it into a vector2
 
         rb.linearVelocity = playerInput * moveSpeed; //sets the player's movement speed by using the Vector 2 variable
-        if(playerInput == Vector2.zero) //sets sprinting to false if the player stands still
+
+        if (playerInput != Vector2.zero)
         {
-            isSprinting = false;
+            anim.SetBool("isWalking", true);
+            if (playerInput.x < 0)
+            {
+                transform.rotation = Quaternion.Euler(0f, 180f, 0f); //rotates the player left or right based on input
+            }
+            else if (playerInput.x > 0)
+            {
+                transform.rotation = Quaternion.Euler(0f, 0f, 0f);
+            }
+        }
+        else
+        {
+            anim.SetBool("isWalking", false);
         }
 
         /*if(playerInputSys.Player.Interact.WasPressedThisFrame())
@@ -83,21 +98,20 @@ public class PlayerManager : MonoBehaviour
         {
             isInteracting = false;
         }*/
-    }
 
-    public void OnSprint() //This checks the toggle for the sprinting action and switches the movement speed to either sprinting or walking speed.
-    {
-        isSprinting = !isSprinting;
-        if (isSprinting)
+        if (playerInputSys.Player.Sprint.IsPressed())
         {
+            isSprinting = true;
             moveSpeed = sprintSpeed;
         }
         else
         {
+            isSprinting = false;
             moveSpeed = walkspeed;
         }
-        print(isSprinting);
     }
+
+    
 
     public void OnOpenInventory() //Shows the Inventory UI. Activates a toggle in doing so.
     {
@@ -112,7 +126,7 @@ public class PlayerManager : MonoBehaviour
         print("isInteracting");
         if (nearCrafter && isInteracting) //self explanatory. It activates the necessary UI's, like the crafting and inventory and deactivates normal ones
         {
-            NormalUI.SetActive(false);
+            //NormalUI.SetActive(false);
             CraftingUI.SetActive(true);
             InventoryUI.SetActive(true);
             InvOpen = true;
@@ -124,7 +138,7 @@ public class PlayerManager : MonoBehaviour
     }
     void ExitCrafter() //when the player leaves the crafter, it deactivates and reactivates all necessary UI's
     {
-        NormalUI.SetActive(true);
+        //NormalUI.SetActive(true);
         CraftingUI.SetActive(false);
         InventoryUI.SetActive(false);
         InvOpen = false;
@@ -157,8 +171,14 @@ public class PlayerManager : MonoBehaviour
         }
     }
 
-    public static void TakeDamage(int amount) //method for player to take damage. currently only from crafting
+    public void TakeDamage(int amount) //method for player to take damage. currently only from crafting
     {
         playerHealth -= amount;
+        anim.SetTrigger("Damaged");
+    }
+
+    public void OnAttack()
+    {
+        anim.SetTrigger("Attack");
     }
 }

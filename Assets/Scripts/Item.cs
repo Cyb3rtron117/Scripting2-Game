@@ -3,14 +3,14 @@ using UnityEngine;
 public class Item : MonoBehaviour
 {
     public string itemName; //name of item
-    public GameObject spawner;
+    //public GameObject spawner;
 
     public GameObject Player;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        spawner = GameObject.Find("spawner"); //just in case spawner couldnt be dragged into inspector window
+        //spawner = GameObject.Find("spawner"); //just in case spawner couldnt be dragged into inspector window
         Player = GameObject.Find("Player");
     }
 
@@ -22,7 +22,7 @@ public class Item : MonoBehaviour
 
     public void PickupItem()
     {
-        spawner.GetComponent<ItemSpawner>().Spawn(); //call the spawner, add this item to the player's inventory, and deactivate it. Deactivate for now, not delete
+        //spawner.GetComponent<ItemSpawner>().Spawn(); //call the spawner, add this item to the player's inventory, and deactivate it. Deactivate for now, not delete
         Player.GetComponent<Inventory>().AddItem(itemName);
         //gameObject.SetActive(false);
         Destroy(gameObject);
