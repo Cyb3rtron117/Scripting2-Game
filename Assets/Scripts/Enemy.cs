@@ -3,26 +3,49 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     [SerializeField] private GameObject _loot;
-    [SerializeField] private float _health = 100f;
-    [SerializeField] private int _damage = 10;
+    [SerializeField] private float _health;
+    [SerializeField] private int _baseDamage;
     public Animator anim;
 
     [SerializeField] private bool dead = false;
+    [SerializeField] private EnemyType typeOf;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        switch(typeOf)
+        {
+            case EnemyType.Skeleton:
+                _health = 40;
+                _baseDamage = 10;
+                break;
+            case EnemyType.Goblin:
+                _health = 40;
+                _baseDamage = 10;
+                break;
+            case EnemyType.StoneGolem:
+                _health = 30;
+                _baseDamage = 10;
+                break;
+            case EnemyType.Spider:
+                _health = 20;
+                _baseDamage = 10;
+                break;
+            case EnemyType.Animal:
+                _health = 10;
+                _baseDamage = 10;
+                break;
+            case EnemyType.Dummy:
+                _health = 10;
+                _baseDamage = 0;
+                break;
+        }
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
-        if(_health <= 0f && !dead)
-        {
-            
-            //Die();
-        }
+
     }
 
     public void TakeDamage(int amount)
@@ -54,7 +77,7 @@ public class Enemy : MonoBehaviour
     {
         if(collision.gameObject.CompareTag("Player"))
         {
-            collision.gameObject.GetComponent<PlayerManager>().TakeDamage(_damage);
+            collision.gameObject.GetComponent<PlayerManager>().TakeDamage(_baseDamage);
         }
     }
 
@@ -65,4 +88,18 @@ public class Enemy : MonoBehaviour
             Die();
         }
     }
+}
+
+
+
+
+public enum EnemyType
+{
+    Skeleton,
+    Goblin,
+    StoneGolem,
+    Spider,
+    Animal,
+    Dummy
+
 }

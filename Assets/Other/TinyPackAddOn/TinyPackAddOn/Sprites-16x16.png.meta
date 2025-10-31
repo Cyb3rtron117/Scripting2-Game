@@ -159,6 +159,58 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -659,7 +711,29 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Sprites-16x16_0: -1419693179354957930
+      Sprites-16x16_1: 1060185155868494700
+      Sprites-16x16_10: -7156519984706619511
+      Sprites-16x16_11: 3882925344117422459
+      Sprites-16x16_12: -4595620684342529525
+      Sprites-16x16_13: -445748590483937230
+      Sprites-16x16_14: 4140497336604642404
+      Sprites-16x16_15: 1497649836388472198
+      Sprites-16x16_16: 6080462968845379793
+      Sprites-16x16_17: 4598491464646275076
+      Sprites-16x16_18: -1129557455694256497
+      Sprites-16x16_19: 5760702899600063195
+      Sprites-16x16_2: 6777922759873101372
+      Sprites-16x16_20: 621455955990877757
+      Sprites-16x16_21: -4016667150883527949
+      Sprites-16x16_3: 7790856284292249888
+      Sprites-16x16_4: -2260650279207528500
+      Sprites-16x16_5: 29752475854497888
+      Sprites-16x16_6: 840870330982960822
+      Sprites-16x16_7: -9006023494826833778
+      Sprites-16x16_8: -3158325974841428818
+      Sprites-16x16_9: -5041567619524280296
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
