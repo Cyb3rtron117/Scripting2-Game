@@ -127,6 +127,7 @@ public class PlayerManager : MonoBehaviour
         if (nearCrafter && isInteracting) //self explanatory. It activates the necessary UI's, like the crafting and inventory and deactivates normal ones
         {
             //NormalUI.SetActive(false);
+            
             CraftingUI.SetActive(true);
             InventoryUI.SetActive(true);
             InvOpen = true;
@@ -139,10 +140,13 @@ public class PlayerManager : MonoBehaviour
     void ExitCrafter() //when the player leaves the crafter, it deactivates and reactivates all necessary UI's
     {
         //NormalUI.SetActive(true);
+        
         CraftingUI.SetActive(false);
         InventoryUI.SetActive(false);
         InvOpen = false;
         isInteracting = false;
+
+        Crafting.ClearCrafter();//clears the crafting row
     }
 
     private void OnTriggerEnter2D(Collider2D collision) //when the player enters an area around the crafter, it activated the interaction prompt, and sets the bool to true

@@ -1,25 +1,38 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Crafting : MonoBehaviour
 {
     public GameObject Player;
 
     public bool IsCrafting = false;
-    [Header("Template Recipe")]
-    public List<string> templateRecipe = new List<string> { };
+    [Header("Crafter Recipe")]
+    public static List<string> CrafterRecipe = new List<string> { };
 
-    [Header("Example Recipes")] //Recipes. These will change and there will be more
-    public List<string> stickRecipe = new List<string> { "wood"};
-    public List<string> swordRecipe = new List<string> { "stick", "rock", "string" };
-    public List<string> sword2Recipe = new List<string> { "bone", "gold", "gold", "string"};
+    public static Image[] Items = new Image[4];
+    public Image[] _items = new Image[4];
+
+    public static TextMeshProUGUI[] ItemCounts = new TextMeshProUGUI[4];
+    public  TextMeshProUGUI[] _itemCounts = new TextMeshProUGUI[4];
+
+    public static Sprite Blank;
+    public Sprite _blank;
+
+    public static string ItemAdd;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         
+        Items = _items;
+        ItemCounts = _itemCounts;
+        Blank = _blank;
+
+        ClearCrafter();
     }
 
     // Update is called once per frame
@@ -27,77 +40,114 @@ public class Crafting : MonoBehaviour
     {
         
     }
-
-    public void craftStick()
+    public static void ClearCrafter()
     {
-        if (!IsCrafting) //prevents spam clicking. only if player is not already busy crafting will it work
+        CrafterRecipe.Clear();
+        foreach (var item in Items)
         {
-            IsCrafting = true; //locks crafting for any new reruns of this methods
-            if (stickRecipe.All(item => Inventory.PlayerInventory.Contains(item))) //if the player's inventory has everything inside this list, do this:
-            {
-                Debug.Log("Inventory has all required items.");
-                Player.GetComponent<Inventory>().AddItem("stick"); //add this item to the player's inventory
-                foreach (var item in stickRecipe) //remove all the ingredients from the inventory
-                {
-                    Player.GetComponent<Inventory>().RemoveItem(item);
-                }
-                Player.GetComponent<PlayerManager>().TakeDamage(10);
-            }
-            else
-            {
-                Debug.Log("Inventory doesnt have all required items."); //if player doesnt have everything, it just does nothing
-            }
-            IsCrafting=false; //resets crafting, so it works again next frame
+            item.sprite = Blank;
         }
-
-    }
-    //The rest is going to be exactly the same, so im not gonna explain it
-    public void craftSword()
-    {
-        if (!IsCrafting)
+        foreach (var item in ItemCounts)
         {
-            IsCrafting = true;
-            if (swordRecipe.All(item => Inventory.PlayerInventory.Contains(item)))
+            item.SetText("");
+        }
+    }
+    public void craftItem()
+    {
+        if (CrafterRecipe.Count > 0)
+        {
+            if (!IsCrafting) //prevents spam clicking. only if player is not already busy crafting will it work
             {
-                Debug.Log("Inventory has all required items.");
-                Player.GetComponent<Inventory>().AddItem("sword");
-                foreach (var item in swordRecipe)
+                IsCrafting = true; //locks crafting for any new reruns of this methods
+                if (CrafterRecipe.All(item => Inventory.PlayerInventory.Contains(item))) //if the player's inventory has everything inside this list, do this:
                 {
-                    Player.GetComponent<Inventory>().RemoveItem(item);
+                    Debug.Log("Inventory has all required items.");
+                    Player.GetComponent<Inventory>().AddItem(ItemAdd); //add this item to the player's inventory
+                    foreach (var item in CrafterRecipe) //remove all the ingredients from the inventory
+                    {
+                        Player.GetComponent<Inventory>().RemoveItem(item);
+                    }
+                    Player.GetComponent<PlayerManager>().TakeDamage(10);
                 }
-                Player.GetComponent <PlayerManager>().TakeDamage(10);
+                else
+                {
+                    Debug.Log("Inventory doesnt have all required items."); //if player doesnt have everything, it just does nothing
+                }
+                IsCrafting = false; //resets crafting, so it works again next frame
             }
-            else
-            {
-                Debug.Log("Inventory doesnt have all required items.");
-            }
-            IsCrafting = false;
+        }
+        else
+        {
+            Debug.LogWarning("Crafter Recipe is empty!");
         }
 
     }
 
-    public void craftSword2()
+    public static void TakeRecipe(string name, Sprite item1, int count1, Sprite item2, int count2, Sprite item3, int count3, Sprite item4, int count4)
     {
-        if (!IsCrafting)
+        ItemAdd = name;
+
+        //sprites
+        Items[0].sprite = item1;
+
+        if(item2 != null)
         {
-            IsCrafting = true;
-            if (sword2Recipe.All(item => Inventory.PlayerInventory.Contains(item)))
-            {
-                Debug.Log("Inventory has all required items.");
-                Player.GetComponent<Inventory>().AddItem("sword2");
-                foreach (var item in sword2Recipe)
-                {
-                    Player.GetComponent<Inventory>().RemoveItem(item);
-                }
-                Player.GetComponent<PlayerManager>().TakeDamage(10);
-            }
-            else
-            {
-                Debug.Log("Inventory doesnt have all required items.");
-            }
-            IsCrafting = false;
+            Items[1].sprite = item2;
+        }
+        else
+        {
+            Items[1].sprite = Blank;
+        }
+
+        if(item3 != null)
+        { 
+            Items[2].sprite = item3;
+        }
+        else
+        {
+            Items[2].sprite = Blank;
+        }
+
+        if (item4 != null)
+        {
+            Items[3].sprite = item4;
+        }
+        else
+        {
+            Items[3].sprite = Blank;
+        }
+
+        //Item counters
+        ItemCounts[0].SetText(count1.ToString());
+
+        if (count2 > 0)
+        {
+            ItemCounts[1].SetText(count2.ToString());
+        }
+        else
+        {
+            ItemCounts[1].SetText("");
+        }
+
+        if (count3 > 0)
+        {
+            ItemCounts[2].SetText(count3.ToString());
+        }
+        else
+        {
+            ItemCounts[2].SetText("");
+        }
+
+        if (count4 > 0)
+        {
+            ItemCounts[3].SetText(count4.ToString());
+        }
+        else
+        {
+            ItemCounts[3].SetText("");
         }
 
     }
+    
 
 }
