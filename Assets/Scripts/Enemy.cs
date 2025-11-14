@@ -33,7 +33,7 @@ public class Enemy : MonoBehaviour
                 break;
             case EnemyType.Animal:
                 _health = 10;
-                _baseDamage = 10;
+                _baseDamage = 0;
                 break;
             case EnemyType.Dummy:
                 _health = 10;

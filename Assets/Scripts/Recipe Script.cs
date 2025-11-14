@@ -4,7 +4,7 @@ using UnityEngine;
 public class RecipeScript : MonoBehaviour
 {
     [Header("Recipe")]
-    public List<string> Recipe = new List<string> { };
+    public List<string> Recipe = new List<string>();
     public string Item;
 
     [Header("Sprites")]
@@ -13,6 +13,14 @@ public class RecipeScript : MonoBehaviour
     [Header("Count")]
     public int[] itemCounts = new int[4];
 
+    private void Awake()
+    {
+        Item = gameObject.name;
+        if(Recipe.Count == 0 )
+        {
+            Debug.LogWarning($"{gameObject.name} recipe is null");
+        }
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

@@ -11,7 +11,7 @@ public class Crafting : MonoBehaviour
 
     public bool IsCrafting = false;
     [Header("Crafter Recipe")]
-    public static List<string> CrafterRecipe = new List<string> { };
+    public static List<string> CrafterRecipe = new List<string>(1);
 
     public static Image[] Items = new Image[4];
     public Image[] _items = new Image[4];
@@ -24,14 +24,16 @@ public class Crafting : MonoBehaviour
 
     public static string ItemAdd;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Awake()
     {
-        
         Items = _items;
         ItemCounts = _itemCounts;
         Blank = _blank;
+    }
 
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
         ClearCrafter();
     }
 
@@ -40,12 +42,17 @@ public class Crafting : MonoBehaviour
     {
         
     }
-    public static void ClearCrafter()
+    public void ClearCrafter()
     {
+        if(Blank == null)
+        {
+            Blank = _blank;
+        }
         CrafterRecipe.Clear();
         foreach (var item in Items)
         {
             item.sprite = Blank;
+            
         }
         foreach (var item in ItemCounts)
         {

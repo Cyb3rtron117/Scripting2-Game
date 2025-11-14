@@ -22,6 +22,7 @@ public class PlayerManager : MonoBehaviour
     public GameObject NormalUI;
     public GameObject InventoryUI;
     public GameObject Canvas; //for scene loader
+    public Crafting crafting;
 
     public Image healthBar;
     public const int maxHealth = 100;
@@ -29,6 +30,7 @@ public class PlayerManager : MonoBehaviour
 
     public Animator anim;
 
+    public float armourReduction = 0f;
 
     void Awake()
     {
@@ -48,6 +50,10 @@ public class PlayerManager : MonoBehaviour
         if (rb == null)
         {
             rb = GetComponent<Rigidbody2D>(); //gets the rigidbody of the player if there isnt one already assigned
+        }
+        if (crafting == null)
+        {
+            crafting = CraftingUI.GetComponent<Crafting>();
         }
 
         NormalUI.SetActive(true); //sets only the normal UI to active, even hiding the interaction prompt
@@ -131,6 +137,7 @@ public class PlayerManager : MonoBehaviour
             CraftingUI.SetActive(true);
             InventoryUI.SetActive(true);
             InvOpen = true;
+            craftInteract.SetActive(false);
         }
         else
         {
@@ -146,7 +153,7 @@ public class PlayerManager : MonoBehaviour
         InvOpen = false;
         isInteracting = false;
 
-        Crafting.ClearCrafter();//clears the crafting row
+        crafting.ClearCrafter();//clears the crafting row
     }
 
     private void OnTriggerEnter2D(Collider2D collision) //when the player enters an area around the crafter, it activated the interaction prompt, and sets the bool to true
@@ -156,7 +163,11 @@ public class PlayerManager : MonoBehaviour
             nearCrafter = true;
             craftInteract.SetActive(true);
         }
-        
+        if (collision.gameObject.CompareTag("Item"))
+        {
+            collision.gameObject.GetComponent<Item>().PickupItem();
+        }
+
     }
     private void OnTriggerExit2D(Collider2D collision) //when the player leaves the crafter, it deactivates and reactivates all necessary UI's
     {
@@ -167,18 +178,15 @@ public class PlayerManager : MonoBehaviour
             ExitCrafter();
         }
     }
-    private void OnCollisionEnter2D(Collision2D collision) //if the player collides with an item, it triggers the pickupitem method in the item script
-    {
-        if (collision.gameObject.CompareTag("Item"))
-        {
-            collision.gameObject.GetComponent<Item>().PickupItem();
-        }
-    }
-
     public void TakeDamage(int amount) //method for player to take damage. currently only from crafting
     {
-        playerHealth -= amount;
+        playerHealth -= (amount * (1-armourReduction));
         anim.SetTrigger("Damaged");
+    }
+    public void Heal(int amount)
+    {
+        playerHealth += amount;
+        anim.SetTrigger("Heal");
     }
 
     public void OnAttack()
