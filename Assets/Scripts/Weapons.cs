@@ -10,6 +10,7 @@ public class Weapons : MonoBehaviour
     public BoxCollider2D hitbox;
 
     public int weaponDamage;
+    public bool hasSwung = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -36,7 +37,7 @@ public class Weapons : MonoBehaviour
                 break;
             case WeaponType.mediumStone:
                 weaponDamage = 15;
-                hitbox = weaponHitboxes[1];
+                hitbox = weaponHitboxes[2];
                 break;
             case WeaponType.gold1:
                 weaponDamage = 20;
@@ -61,8 +62,9 @@ public class Weapons : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if(!forPlayer && collision.gameObject.CompareTag("Player"))
+        if(!forPlayer && collision.gameObject.CompareTag("Player") && !hasSwung)
         {
+            hasSwung = true;
             collision.gameObject.GetComponent<PlayerManager>().TakeDamage(weaponDamage);
         }
 

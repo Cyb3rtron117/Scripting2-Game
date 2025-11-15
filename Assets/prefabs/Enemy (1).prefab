@@ -343,7 +343,8 @@ MonoBehaviour:
   typeOf: 1
   attacking: 0
   attackCooldown: 0
-  maxCooldown: 1
+  maxCooldown: 2
+  _weapon: {fileID: 3269529038754945075}
 --- !u!61 &6429847997206221215
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -627,6 +628,7 @@ MonoBehaviour:
   - {fileID: 7782503765233790233}
   hitbox: {fileID: 0}
   weaponDamage: 0
+  hasSwung: 0
 --- !u!1 &6336202108499606157
 GameObject:
   m_ObjectHideFlags: 0
@@ -641,7 +643,7 @@ GameObject:
   - component: {fileID: 2509489272783721208}
   m_Layer: 8
   m_Name: Body
-  m_TagString: Player
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

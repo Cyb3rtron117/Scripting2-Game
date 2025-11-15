@@ -13,6 +13,7 @@ public class Enemy : MonoBehaviour
     public bool attacking = false;
     [SerializeField] private float attackCooldown = 1f;
     public float maxCooldown = 1f;
+    public Weapons _weapon;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -54,6 +55,7 @@ public class Enemy : MonoBehaviour
         {
             if(attackCooldown >= maxCooldown)
             {
+                _weapon.hasSwung = false;
                 anim.SetTrigger("Attack");
                 attackCooldown = 0f;
                 
@@ -61,6 +63,7 @@ public class Enemy : MonoBehaviour
             else
             {
                 attackCooldown += Time.fixedDeltaTime;
+                
             }
             
         }

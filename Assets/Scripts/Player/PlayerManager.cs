@@ -190,6 +190,7 @@ public class PlayerManager : MonoBehaviour
     {
         playerHealth -= (amount * (1-armourReduction));
         anim.SetTrigger("Damaged");
+        //print("Damage taken: " + amount);
     }
     public void Heal(int amount)
     {
