@@ -2,7 +2,8 @@ Kenney. (05 July, 2022). Tiny Dungeon · Kenney. https://kenney.nl/assets/tiny-d
 
 Tiny Pack Add-On by Szym. (27 July, 2025). itch.io. https://nszym.itch.io/tiny-pack-add-on
 
-NavMeshPlus pack 
+NavMeshPlus pack:
 H8man. (3 Nov, 2018). GitHub - h8man/NavMeshPlus: Unity NavMesh 2D Pathfinding. GitHub. https://github.com/h8man/NavMeshPlus
 
+Using navmesh:
 Unity Unlocked. (2025, June 22). Patrolling Pathfinding AI in Unity 6 (NAVMESH) - 2D [Video]. YouTube. https://www.youtube.com/watch?v=M8Jzc883hmE

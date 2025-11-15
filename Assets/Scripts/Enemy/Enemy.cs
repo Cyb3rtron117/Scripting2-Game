@@ -10,6 +10,10 @@ public class Enemy : MonoBehaviour
     [SerializeField] private bool dead = false;
     [SerializeField] private EnemyType typeOf;
 
+    public bool attacking = false;
+    [SerializeField] private float attackCooldown = 1f;
+    [SerializeField] private float maxCooldown = 1f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -17,19 +21,19 @@ public class Enemy : MonoBehaviour
         {
             case EnemyType.Skeleton:
                 _health = 40;
-                _baseDamage = 10;
+                _baseDamage = 1;
                 break;
             case EnemyType.Goblin:
                 _health = 40;
-                _baseDamage = 10;
+                _baseDamage = 1;
                 break;
             case EnemyType.StoneGolem:
                 _health = 30;
-                _baseDamage = 10;
+                _baseDamage = 1;
                 break;
             case EnemyType.Spider:
                 _health = 20;
-                _baseDamage = 10;
+                _baseDamage = 1;
                 break;
             case EnemyType.Animal:
                 _health = 10;
@@ -45,7 +49,23 @@ public class Enemy : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-
+        if(attacking) //if attacking, have a cooldown until next attack
+        {
+            if(attackCooldown >= maxCooldown)
+            {
+                attackCooldown = 0f;
+                anim.SetTrigger("Attack");
+            }
+            else
+            {
+                attackCooldown += Time.fixedDeltaTime;
+            }
+            
+        }
+        else //if not attacking, get ready for the next time
+        {
+            attackCooldown = maxCooldown;
+        }
     }
 
     public void TakeDamage(int amount)
