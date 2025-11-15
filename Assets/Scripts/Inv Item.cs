@@ -1,17 +1,30 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class InvItem : MonoBehaviour
 {
+    [Header("Item")]
     [SerializeField] private ItemTypes typeOf;
+    public WeaponType _weaponType;
+    [SerializeField] private string itemName;
+    [Range(0, 1)] public float armourAmount;
+
+    [Header("Player stuff")]
     public GameObject Inventory;
     public GameObject MainhandSlot;
     public GameObject OffhandSlot;
     public GameObject ArmourSlot;
     public GameObject Player;
+    public GameObject PlayerBody;
+    public Sprite DefaultBody;
     public GameObject playerMainhand;
     public GameObject playerOffhand;
-    [SerializeField] private string itemName;
-    [Range(0, 1)] public float armourAmount;
+    public GameObject playerWeapon;
+    public Animator playerAnim;
+
+    [Header("Particles")]
+    public Particles _particles;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,6 +33,7 @@ public class InvItem : MonoBehaviour
             Player = GameObject.Find("Player");
         }
         itemName = gameObject.name;
+
     }
 
     // Update is called once per frame
@@ -34,6 +48,8 @@ public class InvItem : MonoBehaviour
         {
             case ItemTypes.weapon:
                 print(gameObject.transform.parent.name);
+                _particles.SwapMats(2);
+                playerAnim.SetTrigger("Particles");
                 if (gameObject.transform.parent == MainhandSlot.transform) //if is in mainhand, go back to inventory
                 {
                     print("back");
@@ -45,15 +61,19 @@ public class InvItem : MonoBehaviour
                     {
                         MainhandSlot.transform.GetChild(0).gameObject.GetComponent<InvItem>().ReturnToInv();
                         gameObject.transform.SetParent(MainhandSlot.transform, false);
+                        SwapInMainhand();
                     }
                     else
                     {
                         gameObject.transform.SetParent(MainhandSlot.transform, false); //no item there? put self there
+                        SwapInMainhand();
                     }
                 }
                 break;
             case ItemTypes.heal:
                 Player.GetComponent<PlayerManager>().Heal(10);
+                _particles.SwapMats(1);
+                playerAnim.SetTrigger("Particles");
                 Player.GetComponent<Inventory>().RemoveItem(itemName); //item gets used
                 break;
             case ItemTypes.ingredient:
@@ -62,9 +82,12 @@ public class InvItem : MonoBehaviour
 
             case ItemTypes.armour:
                 print(gameObject.transform.parent.name);
-                if (gameObject.transform.parent == ArmourSlot.transform) //same as weapon
+                _particles.SwapMats(2);
+                playerAnim.SetTrigger("Particles");
+                if (gameObject.transform.parent == ArmourSlot.transform) //if in armour slot and clicked, go back to inventory
                 {
                     print("back");
+                    PlayerBody.GetComponent<SpriteRenderer>().sprite = DefaultBody; //set player image back to default
                     ReturnToInv();
                 }
                 else
@@ -75,11 +98,13 @@ public class InvItem : MonoBehaviour
                         ArmourSlot.transform.GetChild(0).gameObject.GetComponent<InvItem>().ReturnToInv();
                         gameObject.transform.SetParent(ArmourSlot.transform, false);
                         Player.GetComponent<PlayerManager>().armourReduction = armourAmount;
+                        PlayerBody.GetComponent<SpriteRenderer>().sprite = gameObject.GetComponent<Image>().sprite; //put this sprite in players body
                     }
                     else
                     {
                         gameObject.transform.SetParent(ArmourSlot.transform, false); //no item there? put self there
                         Player.GetComponent<PlayerManager>().armourReduction = armourAmount;
+                        PlayerBody.GetComponent<SpriteRenderer>().sprite = gameObject.GetComponent<Image>().sprite; //put this sprite in players body
                     }
                 }
                 break;
@@ -92,8 +117,11 @@ public class InvItem : MonoBehaviour
         switch (typeOf)
         {
             case ItemTypes.weapon:
-                gameObject.transform.SetParent(Inventory.transform, false);
-                
+                gameObject.transform.SetParent(Inventory.transform, false); //returns to inventory
+                playerMainhand.GetComponent<Weapons>().type = WeaponType.hand; //sets the playerhand to nothing
+                playerWeapon.GetComponent<SpriteRenderer>().sprite = null; //empties the hand
+                playerMainhand.GetComponent<Weapons>().SwapBox(); //swaps out the stats for the weapon now in the player's hand
+
                 break;
             case ItemTypes.heal:
                 
@@ -103,11 +131,18 @@ public class InvItem : MonoBehaviour
                 break;
             case ItemTypes.armour:
                 gameObject.transform.SetParent(Inventory.transform, false);
-                Player.GetComponent<PlayerManager>().armourReduction = armourAmount;
+                Player.GetComponent<PlayerManager>().armourReduction = 0;
                 
                 break;
 
         }
+    }
+
+    void SwapInMainhand()
+    {
+        playerMainhand.GetComponent<Weapons>().type = _weaponType;
+        playerWeapon.GetComponent<SpriteRenderer>().sprite = gameObject.GetComponent<Image>().sprite;
+        playerMainhand.GetComponent<Weapons>().SwapBox(); //swaps out the stats for the weapon now in the player's hand
     }
 
 

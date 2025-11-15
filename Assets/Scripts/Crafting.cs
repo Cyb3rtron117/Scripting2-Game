@@ -24,6 +24,8 @@ public class Crafting : MonoBehaviour
 
     public static string ItemAdd;
 
+    public static int damageAmt = 0;
+
     private void Awake()
     {
         Items = _items;
@@ -48,7 +50,7 @@ public class Crafting : MonoBehaviour
         {
             Blank = _blank;
         }
-        CrafterRecipe.Clear();
+        CrafterRecipe = new List<string>(); //clears the recipe list by unlinking it and making a new one
         foreach (var item in Items)
         {
             item.sprite = Blank;
@@ -58,6 +60,7 @@ public class Crafting : MonoBehaviour
         {
             item.SetText("");
         }
+        damageAmt = 0;
     }
     public void craftItem()
     {
@@ -74,7 +77,7 @@ public class Crafting : MonoBehaviour
                     {
                         Player.GetComponent<Inventory>().RemoveItem(item);
                     }
-                    Player.GetComponent<PlayerManager>().TakeDamage(10);
+                    Player.GetComponent<PlayerManager>().TakeDamage(damageAmt);
                 }
                 else
                 {

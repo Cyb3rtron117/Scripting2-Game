@@ -27,10 +27,13 @@ public class PlayerManager : MonoBehaviour
     public Image healthBar;
     public const int maxHealth = 100;
     public static float playerHealth;
+    [SerializeField] private float _playerHealth;
 
     public Animator anim;
 
     public float armourReduction = 0f;
+
+    public Particles _particles;
 
     void Awake()
     {
@@ -55,6 +58,7 @@ public class PlayerManager : MonoBehaviour
         {
             crafting = CraftingUI.GetComponent<Crafting>();
         }
+        _playerHealth = playerHealth; //to see health in inspector
 
         NormalUI.SetActive(true); //sets only the normal UI to active, even hiding the interaction prompt
         InventoryUI.SetActive(false);
@@ -69,8 +73,8 @@ public class PlayerManager : MonoBehaviour
     void FixedUpdate()
     {
         healthBar.fillAmount = (playerHealth / maxHealth); //displays a healthbar
-
-        if(playerHealth <=0)
+        _playerHealth = playerHealth; //to see health in inspector
+        if (playerHealth <=0)
         {
             Canvas.GetComponent<SceneLoader>().LoadEnd(); //if the player "dies", send them to the end level
         }
@@ -186,7 +190,7 @@ public class PlayerManager : MonoBehaviour
     public void Heal(int amount)
     {
         playerHealth += amount;
-        anim.SetTrigger("Heal");
+        
     }
 
     public void OnAttack()

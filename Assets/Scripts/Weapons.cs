@@ -4,7 +4,6 @@ public class Weapons : MonoBehaviour
 {
 
     [SerializeField] private bool forPlayer = false; //to toggle in inspector, to determine wether or not to hit the player
-    public WeaponSize size;
     public WeaponType type;
 
     public BoxCollider2D[] weaponHitboxes = new BoxCollider2D [3];
@@ -19,38 +18,37 @@ public class Weapons : MonoBehaviour
         {
             box.enabled = false;
         }
-        switch(size)
-        {
-            case WeaponSize.small:
-                hitbox = weaponHitboxes[0];
-                break;
-            case WeaponSize.medium:
-                hitbox = weaponHitboxes[1];
-                break;
-            case WeaponSize.large:
-                hitbox = weaponHitboxes[2];
-                break;
-        }
+        SwapBox();
+    }
 
-        switch(type)
+    public void SwapBox()
+    {
+        
+        switch (type)
         {
             case WeaponType.hand:
                 weaponDamage = 5;
+                hitbox = weaponHitboxes[0]; //smallest hitbox
                 break;
             case WeaponType.smallStone:
                 weaponDamage = 10;
+                hitbox = weaponHitboxes[1]; //medium hitbox
                 break;
             case WeaponType.mediumStone:
                 weaponDamage = 15;
+                hitbox = weaponHitboxes[1];
                 break;
             case WeaponType.gold1:
                 weaponDamage = 20;
+                hitbox = weaponHitboxes[2];
                 break;
             case WeaponType.axe:
                 weaponDamage = 20;
+                hitbox = weaponHitboxes[2]; //large hitbox
                 break;
             case WeaponType.mace:
                 weaponDamage = 20;
+                hitbox = weaponHitboxes[2];
                 break;
         }
     }
@@ -82,12 +80,6 @@ public class Weapons : MonoBehaviour
     {
         hitbox.enabled = false;
     }
-}
-public enum WeaponSize
-{
-    small,
-    medium,
-    large
 }
 
 public enum WeaponType

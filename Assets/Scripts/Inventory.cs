@@ -51,6 +51,8 @@ public class Inventory : MonoBehaviour
         PlayerInventory.Add (name);
         int _itemcount = CountItems(name);
         ShowOrHideItem(name, _itemcount);
+
+        PlayerInventory.Sort();
     }
     public void RemoveItem(string name) //method to remove an item to the list
     {

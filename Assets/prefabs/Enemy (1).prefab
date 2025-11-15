@@ -317,7 +317,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   forPlayer: 1
-  size: 1
   type: 1
   weaponHitboxes:
   - {fileID: 1611742881491529718}
@@ -462,7 +461,7 @@ GameObject:
   - component: {fileID: 7779811516474195351}
   - component: {fileID: 6584173547354094660}
   m_Layer: 7
-  m_Name: sword
+  m_Name: weapon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

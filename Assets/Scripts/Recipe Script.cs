@@ -13,6 +13,9 @@ public class RecipeScript : MonoBehaviour
     [Header("Count")]
     public int[] itemCounts = new int[4];
 
+    [Header("Damage amount")]
+    public int damageAmt = 0;
+
     private void Awake()
     {
         Item = gameObject.name;
@@ -20,6 +23,7 @@ public class RecipeScript : MonoBehaviour
         {
             Debug.LogWarning($"{gameObject.name} recipe is null");
         }
+        itemCounts[3] = damageAmt;
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -30,7 +34,10 @@ public class RecipeScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (Recipe.Count == 0)
+        {
+            Debug.LogWarning($"{gameObject.name} recipe is null");
+        }
     }
 
     public void SendIngredients()
@@ -38,5 +45,6 @@ public class RecipeScript : MonoBehaviour
         Crafting.CrafterRecipe = Recipe;
         print("sending");
         Crafting.TakeRecipe(Item, itemSprites[0], itemCounts[0], itemSprites[1], itemCounts[1], itemSprites[2], itemCounts[2], itemSprites[3], itemCounts[3]);
+        Crafting.damageAmt = damageAmt;
     }
 }
