@@ -12,11 +12,12 @@ public class Enemy : MonoBehaviour
 
     public bool attacking = false;
     [SerializeField] private float attackCooldown = 1f;
-    [SerializeField] private float maxCooldown = 1f;
+    public float maxCooldown = 1f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        attackCooldown = maxCooldown;
         switch(typeOf)
         {
             case EnemyType.Skeleton:
@@ -53,8 +54,9 @@ public class Enemy : MonoBehaviour
         {
             if(attackCooldown >= maxCooldown)
             {
-                attackCooldown = 0f;
                 anim.SetTrigger("Attack");
+                attackCooldown = 0f;
+                
             }
             else
             {

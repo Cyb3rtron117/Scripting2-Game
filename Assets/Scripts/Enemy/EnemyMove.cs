@@ -43,10 +43,10 @@ public class EnemyMove : MonoBehaviour
             }
             else
             {
-                Vector3 playerDir = (Player.transform.position - transform.position).normalized;
+                Vector3 playerDir = (Player.transform.position - transform.position).normalized; //gets the direction the player is in and inverts it
                 Vector3 oppositeDir = -playerDir;
                 
-                agent.SetDestination(oppositeDir + transform.position);
+                agent.SetDestination(oppositeDir + transform.position); //new position is that direction + its position. Next step
             }
         }
         else
@@ -80,6 +80,9 @@ public class EnemyMove : MonoBehaviour
         else
         {
             run = false;
+            Transform target = FindClosestObject();
+            //print(target);
+            currentIndex = ArrayUtility.IndexOf(patrolPoints, target); //sets the patrol the enemy goes to to closest one
             agent.SetDestination(patrolPoints[currentIndex].position);
         }
     }
