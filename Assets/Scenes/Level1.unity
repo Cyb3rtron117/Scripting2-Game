@@ -1904,6 +1904,7 @@ MonoBehaviour:
   moveSpeed: 5
   walkspeed: 5
   sprintSpeed: 7
+  backwardsModifier: 0.25
   isSprinting: 0
   isInteracting: 0
   nearCrafter: 0

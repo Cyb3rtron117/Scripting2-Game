@@ -10,6 +10,7 @@ public class PlayerManager : MonoBehaviour
     public float moveSpeed = 1f;
     public float walkspeed = 1f;
     public float sprintSpeed = 1f;
+    public float backwardsModifier = 0.25f;
 
 
     public bool isSprinting = false;
@@ -81,24 +82,57 @@ public class PlayerManager : MonoBehaviour
 
         Vector2 playerInput = playerInputSys.Player.Move.ReadValue<Vector2>(); //reads the player's input from the input system and turns it into a vector2
 
-        rb.linearVelocity = playerInput * moveSpeed; //sets the player's movement speed by using the Vector 2 variable
+        rb.linearVelocity = playerInput * moveSpeed * (1-backwardsModifier); //sets the player's movement speed by using the Vector 2 variable.backwards modifier used later
 
         if (playerInput != Vector2.zero)
         {
             anim.SetBool("isWalking", true);
             if (playerInput.x < 0)
             {
-                transform.rotation = Quaternion.Euler(0f, 180f, 0f); //rotates the player left or right based on input
+                //transform.rotation = Quaternion.Euler(0f, 180f, 0f); //rotates the player left or right based on input
             }
             else if (playerInput.x > 0)
             {
+                //transform.rotation = Quaternion.Euler(0f, 0f, 0f);
+            }
+
+            //rotate using mouse as reference
+            Vector3 worldPoint = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            if ((transform.position.x - worldPoint.x) < 0)
+            {
+                //print("cursor is right");
                 transform.rotation = Quaternion.Euler(0f, 0f, 0f);
+
+                if (playerInput.x < 0) //if looking right and going left, apply a 25% decrease in speed. otherwise, dont
+                {
+                    backwardsModifier = 0.25f;
+                }
+                else if (playerInput.x > 0)
+                {
+                    backwardsModifier = 0f;
+                }
+            }
+            else if ((transform.position.x - worldPoint.x) > 0)
+            {
+                //print("cursor is left");
+                transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+
+                if (playerInput.x < 0)  //if looking left and going right, apply a 25% decrease in speed. otherwise, dont
+                {
+                    backwardsModifier = 0f;
+                }
+                else if (playerInput.x > 0)
+                {
+                    backwardsModifier = 0.25f;
+                }
             }
         }
         else
         {
             anim.SetBool("isWalking", false);
         }
+
+        
 
         /*if(playerInputSys.Player.Interact.WasPressedThisFrame())
         {
