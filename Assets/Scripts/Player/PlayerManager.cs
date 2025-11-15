@@ -76,7 +76,7 @@ public class PlayerManager : MonoBehaviour
         _playerHealth = playerHealth; //to see health in inspector
         if (playerHealth <=0)
         {
-            Canvas.GetComponent<SceneLoader>().LoadEnd(); //if the player "dies", send them to the end level
+            Canvas.GetComponent<SceneLoad>().loadEnd(); //if the player "dies", send them to the end level
         }
 
         Vector2 playerInput = playerInputSys.Player.Move.ReadValue<Vector2>(); //reads the player's input from the input system and turns it into a vector2
@@ -170,6 +170,10 @@ public class PlayerManager : MonoBehaviour
         if (collision.gameObject.CompareTag("Item"))
         {
             collision.gameObject.GetComponent<Item>().PickupItem();
+        }
+        if (collision.gameObject.CompareTag("DevItem"))
+        {
+            collision.gameObject.GetComponent<DevItem>().PickupItem();
         }
 
     }
