@@ -25,6 +25,8 @@ public class Crafting : MonoBehaviour
     public static string ItemAdd;
 
     public static int damageAmt = 0;
+    [Header("sound")]
+    public AudioSource craftSound;
 
     private void Awake()
     {
@@ -78,6 +80,8 @@ public class Crafting : MonoBehaviour
                         Player.GetComponent<Inventory>().RemoveItem(item);
                     }
                     Player.GetComponent<PlayerManager>().TakeDamage(damageAmt);
+                    craftSound.pitch = UnityEngine.Random.Range(0.8f, 1.2f); //because i use both system and unity engine libraries i have to specify which range im calling
+                    craftSound.Play();
                 }
                 else
                 {

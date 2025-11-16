@@ -11,6 +11,7 @@ public class Weapons : MonoBehaviour
 
     public int weaponDamage;
     public bool hasSwung = false;
+    public GameObject body;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -30,26 +31,32 @@ public class Weapons : MonoBehaviour
             case WeaponType.hand:
                 weaponDamage = 5;
                 hitbox = weaponHitboxes[0]; //smallest hitbox
+                body.GetComponent<Animator>().SetBool("emptyHand", true);
                 break;
             case WeaponType.smallStone:
                 weaponDamage = 10;
                 hitbox = weaponHitboxes[1]; //medium hitbox
+                body.GetComponent<Animator>().SetBool("emptyHand", false);
                 break;
             case WeaponType.mediumStone:
                 weaponDamage = 15;
                 hitbox = weaponHitboxes[2];
+                body.GetComponent<Animator>().SetBool("emptyHand", false);
                 break;
             case WeaponType.gold1:
                 weaponDamage = 20;
                 hitbox = weaponHitboxes[2];
+                body.GetComponent<Animator>().SetBool("emptyHand", false);
                 break;
             case WeaponType.axe:
                 weaponDamage = 20;
                 hitbox = weaponHitboxes[2]; //large hitbox
+                body.GetComponent<Animator>().SetBool("emptyHand", false);
                 break;
             case WeaponType.mace:
                 weaponDamage = 20;
                 hitbox = weaponHitboxes[2];
+                body.GetComponent<Animator>().SetBool("emptyHand", false);
                 break;
         }
     }

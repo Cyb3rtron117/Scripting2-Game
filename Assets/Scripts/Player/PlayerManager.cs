@@ -30,11 +30,18 @@ public class PlayerManager : MonoBehaviour
     public static float playerHealth;
     [SerializeField] private float _playerHealth;
 
-    public Animator anim;
-
+    public Image shieldBar;
     public float armourReduction = 0f;
 
+    public Animator anim;    
+
     public Particles _particles;
+
+    [Header("Sounds")]
+    public AudioSource hurtSound;
+    public AudioSource bite;
+    public AudioSource swordSlash;
+    
 
     void Awake()
     {
@@ -73,6 +80,7 @@ public class PlayerManager : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        shieldBar.fillAmount = armourReduction;
         healthBar.fillAmount = (playerHealth / maxHealth); //displays a healthbar
         _playerHealth = playerHealth; //to see health in inspector
         if (playerHealth <=0)
@@ -225,16 +233,23 @@ public class PlayerManager : MonoBehaviour
     {
         playerHealth -= (amount * (1-armourReduction));
         anim.SetTrigger("Damaged");
+        hurtSound.pitch = Random.Range(0.8f, 1.1f);
+        hurtSound.Play();
         //print("Damage taken: " + amount);
     }
     public void Heal(int amount)
     {
         playerHealth += amount;
-        
+        bite.pitch = Random.Range(0.8f, 1.1f);
+        bite.Play();
+
     }
 
     public void OnAttack()
     {
-        anim.SetTrigger("Attack");
+        if (!CraftingUI.activeSelf)
+        {
+            anim.SetTrigger("Attack");
+        }
     }
 }

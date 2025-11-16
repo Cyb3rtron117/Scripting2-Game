@@ -7,3 +7,22 @@ H8man. (3 Nov, 2018). GitHub - h8man/NavMeshPlus: Unity NavMesh 2D Pathfinding. 
 
 Using navmesh:
 Unity Unlocked. (2025, June 22). Patrolling Pathfinding AI in Unity 6 (NAVMESH) - 2D [Video]. YouTube. https://www.youtube.com/watch?v=M8Jzc883hmE
+
+Sounds:
+
+Christopherderp (6 April, 2016). Hurt 1 - (Male). Freesound. https://freesound.org/people/Christopherderp/sounds/342229/
+mrickey13 (19 May, 2020). Item equip. Freesound. https://freesound.org/people/mrickey13/sounds/518850/
+SonoFxAudio (8 September, 2022). Sword_Fire01.wav. Freesound. https://freesound.org/people/SonoFxAudio/sounds/649361/
+Merrick079 (15 April, 2021). Sword sound 1.wav. Freesound. https://freesound.org/people/Merrick079/sounds/568170/
+Jofae (29 August, 2016). Bite (Cartoon style). Freesound. https://freesound.org/people/Jofae/sounds/353067/
+Nightflame (20 March, 2018). Swinging staff whoosh (strong) 02.wav. Freesound. https://freesound.org/people/Nightflame/sounds/422504/
+SecureSubset (7 April, 2025). Metal chain moving. Freesound. https://freesound.org/people/SecureSubset/sounds/797655/
+Leszek_Szary (14 December, 2012). failure 1. Freesound. https://freesound.org/people/Leszek_Szary/sounds/171673/
+colorsCrimsonTears (12 July, 2021). Fanfare 2 - RPG. Freesound. https://freesound.org/people/colorsCrimsonTears/sounds/580310/
+Vilkas_Sound (27 October, 2023). VS Button Click 03.mp3. Freesound. https://freesound.org/people/Vilkas_Sound/sounds/707040/
+
+Smoke poof:
+sushiman2000 (25 July, 2025). Smoke poof. Freesound. https://freesound.org/people/sushiman2000/sounds/643876/
+
+Funny pig hurt:
+samrad20 (2 April, 2023). Funny pig hurt.m4a. Freesound. https://freesound.org/people/samrad20/sounds/681859/

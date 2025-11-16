@@ -14,6 +14,8 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float attackCooldown = 1f;
     public float maxCooldown = 1f;
     public Weapons _weapon;
+    public AudioSource hurt;
+    public AudioSource poof;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -30,7 +32,7 @@ public class Enemy : MonoBehaviour
                 _baseDamage = 1;
                 break;
             case EnemyType.StoneGolem:
-                _health = 30;
+                _health = 40;
                 _baseDamage = 1;
                 break;
             case EnemyType.Spider:
@@ -77,10 +79,13 @@ public class Enemy : MonoBehaviour
     {
         _health -= amount;
         anim.SetTrigger("Damaged");
+        hurt.pitch = Random.Range(0.8f, 1.2f);
+        hurt.Play();
         CheckHealth();
     }
     void Die()
     {
+        
         if (!dead)
         {
             if (_loot.transform.parent != null)
@@ -110,6 +115,7 @@ public class Enemy : MonoBehaviour
     {
         if (_health <= 0f && !dead)
         {
+            poof.Play();
             Die();
         }
     }

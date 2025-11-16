@@ -24,6 +24,9 @@ public class InvItem : MonoBehaviour
 
     [Header("Particles")]
     public Particles _particles;
+    [Header("Sounds")]
+    public AudioSource swordEquip;
+    public AudioSource equipSound;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -54,6 +57,9 @@ public class InvItem : MonoBehaviour
                 {
                     print("back");
                     ReturnToInv();
+
+                    swordEquip.pitch = Random.Range(0.8f, 1.2f);
+                    swordEquip.Play();
                 }
                 else
                 {
@@ -62,11 +68,17 @@ public class InvItem : MonoBehaviour
                         MainhandSlot.transform.GetChild(0).gameObject.GetComponent<InvItem>().ReturnToInv();
                         gameObject.transform.SetParent(MainhandSlot.transform, false);
                         SwapInMainhand();
+
+                        swordEquip.pitch = Random.Range(0.8f, 1.2f);
+                        swordEquip.Play();
                     }
                     else
                     {
                         gameObject.transform.SetParent(MainhandSlot.transform, false); //no item there? put self there
                         SwapInMainhand();
+
+                        swordEquip.pitch = Random.Range(0.8f, 1.2f);
+                        swordEquip.Play();
                     }
                 }
                 break;
@@ -89,6 +101,9 @@ public class InvItem : MonoBehaviour
                     print("back");
                     PlayerBody.GetComponent<SpriteRenderer>().sprite = DefaultBody; //set player image back to default
                     ReturnToInv();
+
+                    equipSound.pitch = Random.Range(0.8f, 1.2f);
+                    equipSound.Play();
                 }
                 else
                 {
@@ -99,12 +114,18 @@ public class InvItem : MonoBehaviour
                         gameObject.transform.SetParent(ArmourSlot.transform, false);
                         Player.GetComponent<PlayerManager>().armourReduction = armourAmount;
                         PlayerBody.GetComponent<SpriteRenderer>().sprite = gameObject.GetComponent<Image>().sprite; //put this sprite in players body
+
+                        equipSound.pitch = Random.Range(0.8f, 1.2f);
+                        equipSound.Play();
                     }
                     else
                     {
                         gameObject.transform.SetParent(ArmourSlot.transform, false); //no item there? put self there
                         Player.GetComponent<PlayerManager>().armourReduction = armourAmount;
                         PlayerBody.GetComponent<SpriteRenderer>().sprite = gameObject.GetComponent<Image>().sprite; //put this sprite in players body
+
+                        equipSound.pitch = Random.Range(0.8f, 1.2f);
+                        equipSound.Play();
                     }
                 }
                 break;

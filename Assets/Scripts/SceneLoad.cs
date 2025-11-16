@@ -4,6 +4,8 @@ using UnityEngine.SceneManagement;
 public class SceneLoad : MonoBehaviour
 {
     public Animator transition;
+    public AudioSource victory;
+    public AudioSource defeat;
 
     public float transitionTime = 1f;
     public void loadMainMenu() //start scene
@@ -18,6 +20,7 @@ public class SceneLoad : MonoBehaviour
 
     public void loadEnd() //endscreen
     {
+        defeat.Play();
         StartCoroutine(LoadNextLevel(2));
     }
 
@@ -28,6 +31,7 @@ public class SceneLoad : MonoBehaviour
 
     public void LoadWin()
     {
+        victory.Play();
         StartCoroutine(LoadNextLevel(3));
     }
 
