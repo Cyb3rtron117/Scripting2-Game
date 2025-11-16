@@ -64,7 +64,7 @@ public class PlayerManager : MonoBehaviour
         NormalUI.SetActive(true); //sets only the normal UI to active, even hiding the interaction prompt
         InventoryUI.SetActive(false);
         CraftingUI.SetActive(false);
-        craftInteract.SetActive(false);
+        //craftInteract.SetActive(false);
 
         moveSpeed = walkspeed; //self explanitory
         playerHealth = maxHealth;
@@ -199,6 +199,7 @@ public class PlayerManager : MonoBehaviour
         if (collision.gameObject.CompareTag("Crafter"))
         {
             nearCrafter = true;
+            craftInteract = collision.transform.GetChild(0).gameObject;
             craftInteract.SetActive(true);
         }
         if (collision.gameObject.CompareTag("Item"))
