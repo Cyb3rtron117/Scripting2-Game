@@ -24,7 +24,14 @@ public class EnemyMove : MonoBehaviour
 
         Transform target = FindClosestObject();
         //print(target);
-        currentIndex = ArrayUtility.IndexOf(patrolPoints, target); //sets the patrol the enemy goes to to closest one
+        
+        for(int i = 0; i < patrolPoints.Length; i++)
+        {
+            if (patrolPoints[i] == target)
+            {
+                currentIndex = i;
+            }
+        }
         agent.SetDestination(patrolPoints[currentIndex].position);
     }
 
@@ -82,7 +89,13 @@ public class EnemyMove : MonoBehaviour
             run = false;
             Transform target = FindClosestObject();
             //print(target);
-            currentIndex = ArrayUtility.IndexOf(patrolPoints, target); //sets the patrol the enemy goes to to closest one
+            for (int i = 0; i < patrolPoints.Length; i++)
+            {
+                if (patrolPoints[i] == target)
+                {
+                    currentIndex = i;
+                }
+            }
             agent.SetDestination(patrolPoints[currentIndex].position);
         }
     }
@@ -98,7 +111,13 @@ public class EnemyMove : MonoBehaviour
         {
             Transform target = FindClosestObject();
             //print(target);
-            currentIndex = ArrayUtility.IndexOf(patrolPoints, target); //sets the patrol the enemy goes to to closest one
+            for (int i = 0; i < patrolPoints.Length; i++)
+            {
+                if (patrolPoints[i] == target)
+                {
+                    currentIndex = i;
+                }
+            }
             agent.SetDestination(patrolPoints[currentIndex].position);
         }
     }

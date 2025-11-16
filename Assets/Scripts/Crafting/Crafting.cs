@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,6 +13,7 @@ public class Crafting : MonoBehaviour
     public bool IsCrafting = false;
     [Header("Crafter Recipe")]
     public static List<string> CrafterRecipe = new List<string>(1);
+    [SerializeField] private List<string> _recipe = new List<string>(1); //to see in inspector
 
     public static Image[] Items = new Image[4];
     public Image[] _items = new Image[4];
@@ -42,9 +44,9 @@ public class Crafting : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
-        
+        _recipe = CrafterRecipe;
     }
     public void ClearCrafter()
     {
@@ -71,7 +73,8 @@ public class Crafting : MonoBehaviour
             if (!IsCrafting) //prevents spam clicking. only if player is not already busy crafting will it work
             {
                 IsCrafting = true; //locks crafting for any new reruns of this methods
-                if (CrafterRecipe.All(item => Inventory.PlayerInventory.Contains(item))) //if the player's inventory has everything inside this list, do this:
+
+                if (ContainsAllItems()) //if the player's inventory has everything inside this list, do this:
                 {
                     Debug.Log("Inventory has all required items.");
                     Player.GetComponent<Inventory>().AddItem(ItemAdd); //add this item to the player's inventory
@@ -95,6 +98,39 @@ public class Crafting : MonoBehaviour
             Debug.LogWarning("Crafter Recipe is empty!");
         }
 
+    }
+
+
+    public bool ContainsAllItems()
+    {
+        
+        var mainListCounts = new Dictionary<string, int>();
+        foreach (var item in Inventory.PlayerInventory)
+        {
+            if (mainListCounts.ContainsKey(item)) //builds up a dictionary from the player inventory list, including the duplicates
+            {
+                mainListCounts[item]++;
+            }
+            else
+            {
+                mainListCounts[item] = 1;
+            }
+        }
+
+        // Check if the player inventory has the correct amounts of everything in the list. Does the crafting recipe fit into the player's inventory basically
+        foreach (var item in CrafterRecipe)
+        {
+            if (mainListCounts.ContainsKey(item) && mainListCounts[item] > 0)
+            {
+                mainListCounts[item]--; // use up one instance of the item.
+            }
+            else
+            {
+                return false; // Item not found or not enough duplicates.
+            }
+        }
+
+        return true;
     }
 
     public static void TakeRecipe(string name, Sprite item1, int count1, Sprite item2, int count2, Sprite item3, int count3, Sprite item4, int count4)
@@ -160,7 +196,7 @@ public class Crafting : MonoBehaviour
         {
             ItemCounts[3].SetText("");
         }
-
+        
     }
     
 

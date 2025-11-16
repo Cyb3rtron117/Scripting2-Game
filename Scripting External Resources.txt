@@ -8,6 +8,9 @@ H8man. (3 Nov, 2018). GitHub - h8man/NavMeshPlus: Unity NavMesh 2D Pathfinding. 
 Using navmesh:
 Unity Unlocked. (2025, June 22). Patrolling Pathfinding AI in Unity 6 (NAVMESH) - 2D [Video]. YouTube. https://www.youtube.com/watch?v=M8Jzc883hmE
 
+Font:
+Stefie Justprince (n.d.). Pixelify sans - Google Fonts. Google Fonts. https://fonts.google.com/specimen/Pixelify+Sans?query=pixe
+
 Sounds:
 
 Christopherderp (6 April, 2016). Hurt 1 - (Male). Freesound. https://freesound.org/people/Christopherderp/sounds/342229/

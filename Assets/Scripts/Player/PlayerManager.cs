@@ -42,6 +42,7 @@ public class PlayerManager : MonoBehaviour
     public AudioSource bite;
     public AudioSource swordSlash;
     
+    bool dead = false;
 
     void Awake()
     {
@@ -85,7 +86,11 @@ public class PlayerManager : MonoBehaviour
         _playerHealth = playerHealth; //to see health in inspector
         if (playerHealth <=0)
         {
-            Canvas.GetComponent<SceneLoad>().loadEnd(); //if the player "dies", send them to the end level
+            if (!dead)
+            {
+                dead = true;
+                Canvas.GetComponent<SceneLoad>().loadEnd(); //if the player "dies", send them to the end level
+            }
         }
 
         Vector2 playerInput = playerInputSys.Player.Move.ReadValue<Vector2>(); //reads the player's input from the input system and turns it into a vector2
