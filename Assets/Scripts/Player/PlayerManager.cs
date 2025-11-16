@@ -41,6 +41,7 @@ public class PlayerManager : MonoBehaviour
     public AudioSource hurtSound;
     public AudioSource bite;
     public AudioSource swordSlash;
+    public AudioSource walkingSound;
     
     bool dead = false;
 
@@ -108,6 +109,11 @@ public class PlayerManager : MonoBehaviour
             {
                 //transform.rotation = Quaternion.Euler(0f, 0f, 0f);
             }
+            if(!walkingSound.isPlaying)
+            {
+                walkingSound.Play();
+            }
+            
 
             //rotate using mouse as reference
             Vector3 worldPoint = Camera.main.ScreenToWorldPoint(Input.mousePosition);
@@ -143,6 +149,7 @@ public class PlayerManager : MonoBehaviour
         else
         {
             anim.SetBool("isWalking", false);
+            walkingSound.Stop();
         }
 
         

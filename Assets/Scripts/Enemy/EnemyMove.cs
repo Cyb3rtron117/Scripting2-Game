@@ -12,6 +12,8 @@ public class EnemyMove : MonoBehaviour
     public bool targetPlayer = false;
     public bool run = false;
 
+    public AudioSource walkSound;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -72,10 +74,15 @@ public class EnemyMove : MonoBehaviour
             {
                 transform.rotation = Quaternion.Euler(0f, 180f, 0f);
             }
+            if (!walkSound.isPlaying)
+            {
+                walkSound.Play();
+            }
         }
         else
         {
             anim.SetBool("isWalking", false);
+            walkSound.Stop();
         }
     }
     public void RunAway(bool should)
