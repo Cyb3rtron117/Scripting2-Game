@@ -26,7 +26,7 @@ public class SceneLoad : MonoBehaviour
         Application.Quit();
     }
 
-    public void LoadTutorial()
+    public void LoadWin()
     {
         StartCoroutine(LoadNextLevel(3));
     }
