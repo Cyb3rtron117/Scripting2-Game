@@ -48,14 +48,29 @@ public class Weapons : MonoBehaviour
                 hitbox = weaponHitboxes[2];
                 body.GetComponent<Animator>().SetBool("emptyHand", false);
                 break;
-            case WeaponType.axe:
+            case WeaponType.axe2:
+                weaponDamage = 30;
+                hitbox = weaponHitboxes[2]; //large hitbox
+                body.GetComponent<Animator>().SetBool("emptyHand", false);
+                break;
+            case WeaponType.mace1:
+                weaponDamage = 15;
+                hitbox = weaponHitboxes[2];
+                body.GetComponent<Animator>().SetBool("emptyHand", false);
+                break;
+            case WeaponType.mace2:
+                weaponDamage = 30;
+                hitbox = weaponHitboxes[2];
+                body.GetComponent<Animator>().SetBool("emptyHand", false);
+                break;
+            case WeaponType.axe1:
                 weaponDamage = 20;
                 hitbox = weaponHitboxes[2]; //large hitbox
                 body.GetComponent<Animator>().SetBool("emptyHand", false);
                 break;
-            case WeaponType.mace:
-                weaponDamage = 20;
-                hitbox = weaponHitboxes[2];
+            case WeaponType.gold2:
+                weaponDamage = 30;
+                hitbox = weaponHitboxes[2]; //large hitbox
                 body.GetComponent<Animator>().SetBool("emptyHand", false);
                 break;
         }
@@ -97,7 +112,10 @@ public enum WeaponType
     smallStone,
     mediumStone,
     gold1,
-    axe,
-    mace,
+    axe2,
+    mace1,
+    mace2,
+    axe1,
+    gold2,
 
 }

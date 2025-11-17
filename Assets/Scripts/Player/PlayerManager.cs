@@ -32,6 +32,7 @@ public class PlayerManager : MonoBehaviour
 
     public Image shieldBar;
     public float armourReduction = 0f;
+    public float shieldReduction = 0f;
 
     public Animator anim;    
 
@@ -82,7 +83,7 @@ public class PlayerManager : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        shieldBar.fillAmount = armourReduction;
+        shieldBar.fillAmount = (armourReduction + shieldReduction);
         healthBar.fillAmount = (playerHealth / maxHealth); //displays a healthbar
         _playerHealth = playerHealth; //to see health in inspector
         if (playerHealth <=0)
@@ -226,10 +227,6 @@ public class PlayerManager : MonoBehaviour
         {
             collision.gameObject.GetComponent<Item>().PickupItem();
         }
-        if (collision.gameObject.CompareTag("DevItem"))
-        {
-            collision.gameObject.GetComponent<DevItem>().PickupItem();
-        }
 
     }
     private void OnTriggerExit2D(Collider2D collision) //when the player leaves the crafter, it deactivates and reactivates all necessary UI's
@@ -243,7 +240,7 @@ public class PlayerManager : MonoBehaviour
     }
     public void TakeDamage(int amount) //method for player to take damage. currently only from crafting
     {
-        playerHealth -= (amount * (1-armourReduction));
+        playerHealth -= (amount * ((1-(armourReduction + shieldReduction)))); //reduce damage taken by armour and shield amount
         anim.SetTrigger("Damaged");
         hurtSound.pitch = Random.Range(0.8f, 1.1f);
         hurtSound.Play();

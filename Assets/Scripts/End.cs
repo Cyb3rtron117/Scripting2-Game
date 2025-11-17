@@ -3,6 +3,7 @@ using UnityEngine;
 public class End : MonoBehaviour
 {
     public GameObject canvas;
+    public bool realEnd = true; //just for if its the tutorial end or not
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -18,7 +19,14 @@ public class End : MonoBehaviour
     {
         if(collision.CompareTag("Player"))
         {
-            canvas.GetComponent<SceneLoad>().LoadWin();
+            if (realEnd)
+            {
+                canvas.GetComponent<SceneLoad>().LoadWin();
+            }
+            else
+            {
+                canvas.GetComponent<SceneLoad>().loadLevel();
+            }
         }
     }
 }

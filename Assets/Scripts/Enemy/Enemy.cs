@@ -35,9 +35,13 @@ public class Enemy : MonoBehaviour
                 _health = 40;
                 _baseDamage = 1;
                 break;
-            case EnemyType.Spider:
+            case EnemyType.Spider1:
                 _health = 20;
                 _baseDamage = 1;
+                break;
+            case EnemyType.Spider2:
+                _health = 30;
+                _baseDamage = 10;
                 break;
             case EnemyType.Animal:
                 _health = 10;
@@ -129,8 +133,9 @@ public enum EnemyType
     Skeleton,
     Goblin,
     StoneGolem,
-    Spider,
+    Spider1,
     Animal,
-    Dummy
+    Dummy,
+    Spider2,
 
 }

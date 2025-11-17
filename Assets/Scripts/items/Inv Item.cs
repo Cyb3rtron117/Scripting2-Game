@@ -20,6 +20,7 @@ public class InvItem : MonoBehaviour
     public GameObject playerMainhand;
     public GameObject playerOffhand;
     public GameObject playerWeapon;
+    public GameObject playerShield;
     public Animator playerAnim;
 
     [Header("Particles")]
@@ -129,7 +130,45 @@ public class InvItem : MonoBehaviour
                     }
                 }
                 break;
-            
+
+            case ItemTypes.shield:
+                print(gameObject.transform.parent.name);
+                _particles.SwapMats(2);
+                playerAnim.SetTrigger("Particles");
+                if (gameObject.transform.parent == OffhandSlot.transform) //if in offhand slot and clicked, go back to inventory
+                {
+                    print("back");
+                    playerShield.GetComponent<SpriteRenderer>().sprite = gameObject.GetComponent<Image>().sprite; //put shield in offhand
+                    ReturnToInv();
+
+                    equipSound.pitch = Random.Range(0.8f, 1.2f);
+                    equipSound.Play();
+                }
+                else
+                {
+                    if (OffhandSlot.transform.childCount > 0) //if offhand slot has shield, send it to inventory before putting this item in its place
+                    {
+                        print("swap");
+                        OffhandSlot.transform.GetChild(0).gameObject.GetComponent<InvItem>().ReturnToInv();
+                        gameObject.transform.SetParent(OffhandSlot.transform, false);
+                        Player.GetComponent<PlayerManager>().shieldReduction = armourAmount;
+                        playerShield.GetComponent<SpriteRenderer>().sprite = gameObject.GetComponent<Image>().sprite; //put shield in offhand
+
+                        equipSound.pitch = Random.Range(0.8f, 1.2f);
+                        equipSound.Play();
+                    }
+                    else
+                    {
+                        gameObject.transform.SetParent(OffhandSlot.transform, false); //no item there? put self there
+                        Player.GetComponent<PlayerManager>().shieldReduction = armourAmount;
+                        playerShield.GetComponent<SpriteRenderer>().sprite = gameObject.GetComponent<Image>().sprite; //put shield in offhand
+
+                        equipSound.pitch = Random.Range(0.8f, 1.2f);
+                        equipSound.Play();
+                    }
+                }
+                break;
+
         }
     }
 
@@ -155,6 +194,12 @@ public class InvItem : MonoBehaviour
                 Player.GetComponent<PlayerManager>().armourReduction = 0;
                 
                 break;
+            case ItemTypes.shield:
+                gameObject.transform.SetParent(Inventory.transform, false); //returns to inventory
+                playerShield.GetComponent<SpriteRenderer>().sprite = null; //empties the offhand
+
+
+                break;
 
         }
     }
@@ -179,5 +224,6 @@ public enum ItemTypes
     heal, 
     ingredient,
     armour,
+    shield,
 
 }
