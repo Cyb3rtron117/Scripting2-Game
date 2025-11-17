@@ -17,11 +17,19 @@ public class Enemy : MonoBehaviour
     public AudioSource hurt;
     public AudioSource poof;
 
+    [Header("spawner")]
+    public GameObject spawner;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Spawn();
+    }
+
+    public void Spawn()
+    {
         attackCooldown = maxCooldown;
-        switch(typeOf)
+        switch (typeOf)
         {
             case EnemyType.Skeleton:
                 _health = 40;
@@ -102,6 +110,10 @@ public class Enemy : MonoBehaviour
             //print("dead");
             dead = true;
 
+            if(spawner != null)
+            {
+                spawner.GetComponent<Spawner>().enemies.Add(gameObject); //add itself to the list of enemies to spawn
+            }
             gameObject.SetActive(false); //sets itself inactive
         }
 
