@@ -23,13 +23,12 @@ public class Item : MonoBehaviour
 
     public void PickupItem()
     {
-        //spawner.GetComponent<ItemSpawner>().Spawn(); //call the spawner, add this item to the player's inventory, and deactivate it. Deactivate for now, not delete
-        for (int i = 0; i < amount; i++)
-        {
-            Player.GetComponent<Inventory>().AddItem(itemName);
-        }
-        //gameObject.SetActive(false);
-        Destroy(gameObject);
+            for (int i = 0; i < amount; i++)
+            {
+                Player.GetComponent<Inventory>().AddItem(itemName);
+            }
+            //gameObject.SetActive(false);
+            Destroy(gameObject);
         
     }
 }

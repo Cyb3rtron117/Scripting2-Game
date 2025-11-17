@@ -28,6 +28,7 @@ public class Enemy : MonoBehaviour
 
     public void Spawn()
     {
+        dead = false;
         attackCooldown = maxCooldown;
         switch (typeOf)
         {
@@ -100,11 +101,8 @@ public class Enemy : MonoBehaviour
         
         if (!dead)
         {
-            if (_loot.transform.parent != null)
-            {
-                _loot.SetActive(true); //activates the loot item
-                _loot.transform.SetParent(null, true); //unparents the loot
-            }
+            Instantiate(_loot, gameObject.transform.position, Quaternion.identity); //spawns the loot
+            
 
             
             //print("dead");
