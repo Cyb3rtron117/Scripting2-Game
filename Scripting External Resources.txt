@@ -10,6 +10,8 @@ Unity Unlocked. (2025, June 22). Patrolling Pathfinding AI in Unity 6 (NAVMESH) 
 
 Font:
 Stefie Justprince (n.d.). Pixelify sans - Google Fonts. Google Fonts. https://fonts.google.com/specimen/Pixelify+Sans?query=pixe
+Music:
+Free Casual Game Music Pack Vol. 2 by Zakiro. (21 Feb, 2023). itch.io. https://zakiro101.itch.io/free-casual-game-music-pack-vol-2
 
 Sounds:
 14GPanskaHonc_Petr (24 February, 2018). 14-Man fast walking dirt.wav. Freesound. https://freesound.org/people/14GPanskaHonc_Petr/sounds/419181/
