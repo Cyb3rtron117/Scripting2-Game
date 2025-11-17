@@ -98615,7 +98615,7 @@ MonoBehaviour:
   typeOf: 3
   _weaponType: 0
   itemName: 
-  armourAmount: 0.7
+  armourAmount: 0.75
   Inventory: {fileID: 196322036}
   MainhandSlot: {fileID: 134880152}
   OffhandSlot: {fileID: 1651424552}
