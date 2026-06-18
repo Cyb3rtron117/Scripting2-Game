@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Tutorial.unity
     guid: 0ddd90a3604786742a5adddf7c3ed659
+  - enabled: 0
+    path: Assets/Scenes/Poster.unity
+    guid: 82fd819259d4c514c90db3f1e3be3a28
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: e8eab7534c8805343a47d865f60fb252, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
